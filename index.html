@@ -58,7 +58,7 @@
   <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<header class="site-header">
+<header class="site-header is-over-hero">
   <nav class="nav container" aria-label="Main">
     <a class="logo" href="/" aria-label="Ball Buddy home"><svg class="ball" aria-hidden="true"><use href="#i-ball"/></svg><span><span class="ball-word">Ball</span> <span class="buddy">Buddy</span></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
@@ -83,6 +83,10 @@
   <!-- 1) HERO: scroll-controlled image sequence -->
   <section class="hero is-scrolly" id="top" data-frames="88" aria-labelledby="hero-title">
     <div class="hero-sticky">
+      <div class="hero-media">
+        <canvas aria-label="Animation: Leo drives past the defender in red, crosses him over, rises up and scores" role="img"></canvas>
+        <video muted loop playsinline preload="none" poster="/assets/hero-poster.jpg" data-src="/assets/hero-scroll.mp4" aria-label="Leo drives past the defender in red, crosses him over and scores"></video>
+      </div>
       <div class="hero-text">
         <h1 id="hero-title">Learn Basketball. Build Confidence. <span class="hl">Have Fun!</span></h1>
         <p>Welcome to Ball Buddy! We bring basketball to life through animated lessons, guided training, and creative content that helps young players learn skills, understand the game, and enjoy getting better.</p>
@@ -90,17 +94,6 @@
           <a class="btn" href="/app/">Join the Waitlist</a>
           <a class="btn btn--ghost" href="#training">View Training Plans</a>
         </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-media">
-          <canvas aria-label="Animation: Leo drives past the defender in red, crosses him over, rises up and scores" role="img"></canvas>
-          <video muted loop playsinline preload="none" poster="/assets/hero-poster.jpg" data-src="/assets/hero-scroll.mp4" aria-label="Leo drives past the defender in red, crosses him over and scores"></video>
-        </div>
-        <span class="accent accent--ball" aria-hidden="true"><svg class="spin"><use href="#i-ball"/></svg></span>
-        <span class="accent accent--ball2 float" aria-hidden="true"><svg width="100%" height="100%"><use href="#i-ball"/></svg></span>
-        <span class="accent accent--star accent--s1" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
-        <span class="accent accent--star accent--s2" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
-        <span class="accent accent--star accent--s3" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
       </div>
     </div>
   </section>

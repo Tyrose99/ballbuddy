@@ -71,7 +71,13 @@ function initNav() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".nav-toggle");
   const links = document.getElementById("nav-links");
-  const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 4);
+  const hero = document.querySelector(".hero");
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 4);
+    /* transparent menu while it sits over the full-screen hero, solid white after */
+    if (hero) header.classList.toggle("is-over-hero", hero.getBoundingClientRect().bottom > header.offsetHeight);
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   if (!toggle || !links) return;
@@ -196,14 +202,15 @@ function initHero() {
   /* canvas sizing (crisp on retina, capped for speed) */
   function onResize() {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;   /* frames are 540px wide, so a full-screen canvas never needs retina resolution */
     const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; lastDrawn = -1; }
     target = progressFrame();
     draw(Math.round(current), true);
   }
 
-  /* draw a frame with object-fit: cover; fall back to nearest loaded frame */
+  /* draw a frame "cover" style (no empty bars), cropped around 55% from the top
+     so the players stay in view; falls back to the nearest loaded frame */
   function draw(i, force) {
     let img = frames[i];
     if (!img) {
@@ -215,7 +222,7 @@ function initHero() {
     const cw = canvas.width, ch = canvas.height;
     const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
     const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+    ctx.drawImage(img, (cw - w) * 0.5, (ch - h) * 0.55, w, h);
   }
 
   function progressFrame() {
