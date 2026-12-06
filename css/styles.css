@@ -129,6 +129,16 @@ p { margin: 0 0 1em; }
 .logo-badge--lg { width: 120px; height: 120px; }
 .logo--footer { display: inline-block; }
 .logo .buddy { color: var(--orange-text); }
+/* Menu text matches the lettering in the logo badge: Titan One, yellow "BALL", blue "BUDDY", navy outline */
+.site-header .logo-text { font-family: "Titan One", var(--font-head); font-weight: 400; font-size: 1.55rem; letter-spacing: .02em; text-transform: uppercase; text-shadow: none; filter: drop-shadow(0 2px 0 rgba(2, 20, 65, .35)); }
+.site-header .logo .ball-word, .site-header .logo .buddy { -webkit-text-stroke: 2px #021441; paint-order: stroke fill; }
+.site-header .logo .ball-word { color: #FCD003; }
+.site-header .logo .buddy { color: #0AACFB; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .site-header .logo .ball-word, .site-header .logo .buddy { color: transparent; -webkit-background-clip: text; background-clip: text; }
+  .site-header .logo .ball-word { background-image: linear-gradient(180deg, #FDE415 15%, #FABE01 85%); }
+  .site-header .logo .buddy { background-image: linear-gradient(180deg, #31C8FD 15%, #0089F7 85%); }
+}
 .nav-links { display: flex; align-items: center; gap: 4px; margin: 0 0 0 auto; padding: 0; list-style: none; }
 .nav-links a {
   display: block; padding: 10px 12px; border-radius: 12px;
@@ -151,6 +161,8 @@ p { margin: 0 0 1em; }
 @media (max-width: 1040px) {
   :root { --nav-h: 64px; }
   .logo { font-size: 1.5rem; }
+  .site-header .logo-text { font-size: 1.3rem; }
+  .site-header .logo .ball-word, .site-header .logo .buddy { -webkit-text-stroke-width: 1.5px; }
   .logo-badge { width: 48px; height: 48px; }
   .logo-badge--lg { width: 110px; height: 110px; }
   .nav-toggle { display: inline-flex; }
@@ -214,8 +226,7 @@ p { margin: 0 0 1em; }
 
 /* Menu is transparent while it sits over the hero */
 .site-header.is-over-hero { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-.site-header.is-over-hero .logo, .site-header.is-over-hero .nav-links > li > a:not(.btn) { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
-.site-header.is-over-hero .logo .buddy { color: var(--orange); }
+.site-header.is-over-hero .nav-links > li > a:not(.btn) { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 .site-header.is-over-hero .nav-links > li > a:not(.btn):hover { background: rgba(255,255,255,.16); color: #fff; }
 .site-header.is-over-hero .nav-toggle { background: rgba(255,255,255,.9); }
 
@@ -223,8 +234,6 @@ p { margin: 0 0 1em; }
   /* the dropdown keeps its white panel, so its links stay navy */
   .site-header.is-over-hero .nav-links > li > a:not(.btn) { color: var(--navy); text-shadow: none; }
   .site-header.is-over-hero:has(.nav-links.is-open) { background: #fff; }
-  .site-header.is-over-hero:has(.nav-links.is-open) .logo { color: var(--navy); text-shadow: none; }
-  .site-header.is-over-hero:has(.nav-links.is-open) .logo .buddy { color: var(--orange-text); }
 }
 
 @media (max-width: 760px) {
