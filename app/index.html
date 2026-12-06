@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ball Buddy | Learn Basketball. Build Confidence. Have Fun!</title>
+  <meta name="description" content="The Ball Buddy App is coming soon: animated basketball lessons and skill breakdowns that help young players learn visually and put what they learn into practice.">
+  <meta name="theme-color" content="#FFF3E3">
+  <link rel="icon" type="image/png" href="/assets/leo-face.png">
+  <link rel="apple-touch-icon" href="/assets/leo-face.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ball Buddy">
+  <meta property="og:title" content="Ball Buddy | Learn Basketball. Build Confidence. Have Fun!">
+  <meta property="og:description" content="Animated basketball lessons, training plans and custom animation that help young players learn, practice and grow.">
+  <meta property="og:url" content="https://ballbuddy.vercel.app/app/">
+  <meta property="og:image" content="https://ballbuddy.vercel.app/assets/leo.png">
+  <meta property="og:image:alt" content="Leo, the Ball Buddy character in a blue jersey">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F07C1E" stroke="#16394A" stroke-width="3.5"/><path d="M3 32h58M32 3v58M12 11c11 10 11 32 0 42M52 11c-11 10-11 32 0 42" fill="none" stroke="#16394A" stroke-width="3.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.6 5.7 21l1.3-7L1.9 9.1l7-.9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M11 18.5h2"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a3 3 0 0 1 3-3h13v16H7a3 3 0 0 0-3 3 3 3 0 0 0 3 3h13"/><path d="M8.5 7h7M8.5 11h5"/></g></symbol>
+  <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.2"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16.5 15.2A5 5 0 0 1 22 20v1"/></g></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2.5"/><path d="M9 2.5h6v3.5H9z"/><path d="M9 13.5l2 2 4-4.5"/></g></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 10.5a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2V17h6v-.7c0-.8.3-1.6 1-2.2a6.5 6.5 0 0 0-4-11.6z"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.1"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v14H5.5A2.5 2.5 0 0 1 3 16.5z"/><path d="M15 10.5h6v4h-6a2 2 0 0 1 0-4z"/></g></symbol>
+  <symbol id="i-zelle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5h10L7 17.5h10M12 3.5v3M12 17.5v3"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.9l13.2-8.2a1 1 0 0 0 0-1.7L7.5 2.9A1 1 0 0 0 6 3.8z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 6.5l9 6.5 9-6.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a3.8 3.8 0 0 1-2.4-2.4l.8-.8-.9-1.9z" fill="currentColor"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="logo" href="/" aria-label="Ball Buddy home"><svg class="ball" aria-hidden="true"><use href="#i-ball"/></svg><span><span class="ball-word">Ball</span> <span class="buddy">Buddy</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#training">Training</a></li>
+      <li><a href="/#animation">Animation</a></li>
+      <li><a href="/#pay">Pay</a></li>
+      <li><a href="/app/" aria-current="page">App</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li class="mobile-menu-cta"><a class="btn" href="/#training">View Training Plans</a></li>
+    </ul>
+    <a class="btn btn--sm nav-cta" href="/#training">View Training Plans</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="app-hero" aria-labelledby="app-title">
+    <div class="container app-hero-grid">
+      <div class="reveal">
+        <span class="label">Learn. Practice. Play.</span>
+        <h1 id="app-title">The Ball Buddy App <span class="soon-badge">Coming Soon</span></h1>
+        <p>Animated basketball lessons and skill breakdowns that help players learn visually and put what they learn into practice.</p>
+        <div class="btn-row">
+          <!-- WAITLIST LINK: swap this href for a sign-up form URL later (it's also used by the button further down) -->
+          <a class="btn" href="mailto:ballbuddyllc@gmail.com?subject=App%20Waitlist&amp;body=Please%20add%20me%20to%20the%20Ball%20Buddy%20App%20waitlist!" data-waitlist>Join the Waitlist</a>
+          <a class="btn btn--ghost" href="/">Back to Home</a>
+        </div>
+      </div>
+      <div class="phone-scene reveal" style="--d:.1s">
+        <div class="phone">
+          <div class="phone-screen">
+            <video muted loop playsinline autoplay preload="none" poster="/assets/hero-poster.jpg" data-lazy="loop" data-src="/assets/hero-scroll.mp4" aria-label="Preview of an animated Ball Buddy lesson"></video>
+          </div>
+        </div>
+        <div class="phone-leo float"><img src="/assets/leo.png" alt="Leo, the Ball Buddy character in a blue jersey" decoding="async" data-buddy="#1F4FD8"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Inside the app</span>
+        <h2 id="features-title">Everything You Need to Level Up</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card explore-card reveal" style="--c:#1F4FD8">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h3>Animated Lessons</h3>
+          <p>Watch every move broken down step by step.</p>
+        </article>
+        <article class="card explore-card reveal" style="--c:#EC4C9A;--d:.1s">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></div>
+          <h3>Skill Breakdowns</h3>
+          <p>Learn the why behind each move.</p>
+        </article>
+        <article class="card explore-card reveal" style="--c:#F5C518;--d:.2s">
+          <div class="icon-chip icon-chip--dark"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
+          <h3>Take It to the Court</h3>
+          <p>Practice what you learned with guided drills.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream waitlist" aria-labelledby="waitlist-title">
+    <div class="container reveal">
+      <h2 id="waitlist-title">Be the First to Play</h2>
+      <p>Join the waitlist and we'll let you know the moment the Ball Buddy App launches.</p>
+      <!-- WAITLIST LINK: swap this href for a sign-up form URL later -->
+      <a class="btn" style="min-height:60px;padding:16px 40px;font-size:1.2rem" href="mailto:ballbuddyllc@gmail.com?subject=App%20Waitlist&amp;body=Please%20add%20me%20to%20the%20Ball%20Buddy%20App%20waitlist!" data-waitlist>Join the Waitlist</a>
+
+      <!-- APP LINKS: add real links at launch (replace href="#", remove aria-disabled and the "Coming Soon" label) -->
+      <div class="store-badges">
+        <a class="store-badge" href="#" aria-disabled="true" onclick="return false" aria-label="Download on the App Store (coming soon)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8C6.9 7.3 5.4 8.2 4.6 9.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.1 1.7 2.4 2.9 2.4 1.2-.1 1.6-.8 3-.8s1.8.8 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.3-1-2.3-4.1zM14.3 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="store-badge" href="#" aria-disabled="true" onclick="return false" aria-label="Get it on Google Play (coming soon)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2l10.2 10-10.2 9.6c-.4-.2-.6-.6-.6-1.1V3.3c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.3 8.7l-3.5 3.5 3.5 3.4 3.9-2.2c1.1-.6 1.1-1.9 0-2.5z"/><path fill="#4285F4" d="M3.6 21.8l10.2-9.6 3.5 3.4L5 22.2c-.5.3-1 .2-1.4-.4z"/><path fill="#EA4335" d="M3.6 2.2c.4-.4.9-.5 1.4-.2l12.3 6.7-3.5 3.5z"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <span class="store-soon">Coming Soon</span>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center;padding-top:56px;padding-bottom:72px">
+    <div class="container">
+      <a class="btn btn--navy" href="/">Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<!-- 12) FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="Ball Buddy home"><svg class="ball" aria-hidden="true"><use href="#i-ball"/></svg><span>Ball <span class="buddy">Buddy</span></span></a>
+        <p class="tagline">Learn. Practice. Play.</p>
+        <p>Ball Buddy LLC</p>
+      </div>
+      <ul class="footer-contact">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Email: <a href="mailto:ballbuddyllc@gmail.com">ballbuddyllc@gmail.com</a></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Phone: <a href="tel:+15716840412">+1 571 684 0412</a></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp: <a href="https://wa.me/15716840412" target="_blank" rel="noopener">Message us</a></span></li>
+      </ul>
+      <div class="socials">
+        <a href="https://www.youtube.com/@ballbuddytv" target="_blank" rel="noopener" aria-label="Ball Buddy on YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a href="https://www.instagram.com/ballbuddytv/" target="_blank" rel="noopener" aria-label="Ball Buddy on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Ball Buddy LLC</p>
+  </div>
+</footer>
+</body>
+</html>

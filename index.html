@@ -2,14 +2,485 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ball Buddy</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; background: #111; color: #fff; }
-    h1 { font-size: clamp(2rem, 6vw, 4rem); }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ball Buddy | Learn Basketball. Build Confidence. Have Fun!</title>
+  <meta name="description" content="Ball Buddy brings basketball to life through animated lessons, training plans, 1-on-1 coaching and custom animation that help young players learn skills, build confidence and have fun.">
+  <meta name="theme-color" content="#FFF3E3">
+  <link rel="icon" type="image/png" href="/assets/leo-face.png">
+  <link rel="apple-touch-icon" href="/assets/leo-face.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ball Buddy">
+  <meta property="og:title" content="Ball Buddy | Learn Basketball. Build Confidence. Have Fun!">
+  <meta property="og:description" content="Animated basketball lessons, training plans and custom animation that help young players learn, practice and grow.">
+  <meta property="og:url" content="https://ballbuddy.vercel.app/">
+  <meta property="og:image" content="https://ballbuddy.vercel.app/assets/leo.png">
+  <meta property="og:image:alt" content="Leo, the Ball Buddy character in a blue jersey">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/hero-frames/frame_001.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/main.js" defer></script>
 </head>
 <body>
-  <h1>Ball Buddy - coming soon</h1>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#F07C1E" stroke="#16394A" stroke-width="3.5"/><path d="M3 32h58M32 3v58M12 11c11 10 11 32 0 42M52 11c-11 10-11 32 0 42" fill="none" stroke="#16394A" stroke-width="3.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.6 5.7 21l1.3-7L1.9 9.1l7-.9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 8.5l4 2.5-4 2.5z" fill="currentColor"/><path d="M11 18.5h2"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5a3 3 0 0 1 3-3h13v16H7a3 3 0 0 0-3 3 3 3 0 0 0 3 3h13"/><path d="M8.5 7h7M8.5 11h5"/></g></symbol>
+  <symbol id="i-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.2"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16.5 15.2A5 5 0 0 1 22 20v1"/></g></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2.5"/><path d="M9 2.5h6v3.5H9z"/><path d="M9 13.5l2 2 4-4.5"/></g></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></g></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 10.5a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.2V17h6v-.7c0-.8.3-1.6 1-2.2a6.5 6.5 0 0 0-4-11.6z"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.1"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H19v14H5.5A2.5 2.5 0 0 1 3 16.5z"/><path d="M15 10.5h6v4h-6a2 2 0 0 1 0-4z"/></g></symbol>
+  <symbol id="i-zelle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5h10L7 17.5h10M12 3.5v3M12 17.5v3"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.9l13.2-8.2a1 1 0 0 0 0-1.7L7.5 2.9A1 1 0 0 0 6 3.8z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 6.5l9 6.5 9-6.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.1 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.9-.9-.8.8a3.8 3.8 0 0 1-2.4-2.4l.8-.8-.9-1.9z" fill="currentColor"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="logo" href="/" aria-label="Ball Buddy home"><svg class="ball" aria-hidden="true"><use href="#i-ball"/></svg><span><span class="ball-word">Ball</span> <span class="buddy">Buddy</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#animation">Animation</a></li>
+      <li><a href="#pay">Pay</a></li>
+      <li><a href="/app/">App</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="mobile-menu-cta"><a class="btn" href="#training">View Training Plans</a></li>
+    </ul>
+    <a class="btn btn--sm nav-cta" href="#training">View Training Plans</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1) HERO: scroll-controlled image sequence -->
+  <section class="hero is-scrolly" id="top" data-frames="88" aria-labelledby="hero-title">
+    <div class="hero-sticky">
+      <div class="hero-text">
+        <h1 id="hero-title">Learn Basketball. Build Confidence. <span class="hl">Have Fun!</span></h1>
+        <p>Welcome to Ball Buddy! We bring basketball to life through animated lessons, guided training, and creative content that helps young players learn skills, understand the game, and enjoy getting better.</p>
+        <div class="btn-row hero-ctas">
+          <a class="btn" href="/app/">Join the Waitlist</a>
+          <a class="btn btn--ghost" href="#training">View Training Plans</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-media">
+          <canvas aria-label="Animation: Leo drives past the defender in red, crosses him over, rises up and scores" role="img"></canvas>
+          <video muted loop playsinline preload="none" poster="/assets/hero-poster.jpg" data-src="/assets/hero-scroll.mp4" aria-label="Leo drives past the defender in red, crosses him over and scores"></video>
+        </div>
+        <span class="accent accent--ball" aria-hidden="true"><svg class="spin"><use href="#i-ball"/></svg></span>
+        <span class="accent accent--ball2 float" aria-hidden="true"><svg width="100%" height="100%"><use href="#i-ball"/></svg></span>
+        <span class="accent accent--star accent--s1" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+        <span class="accent accent--star accent--s2" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+        <span class="accent accent--star accent--s3" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) INTRO -->
+  <section class="section intro">
+    <div class="container reveal">
+      <h2>More Than Basketball. <span class="hl">A Fun Way to Grow.</span></h2>
+      <p>Ball Buddy combines basketball education with colorful characters and engaging storytelling. Our goal is to help young athletes build skills, develop confidence, and create positive habits—on and off the court.</p>
+    </div>
+  </section>
+
+  <!-- 3) COUNCIL -->
+  <section class="section section--cream council" aria-labelledby="council-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Meet your Ball Buddy Council</span>
+        <h2 id="council-title">Led by Leo, our buddy in blue!</h2>
+        <p>Leo leads the Ball Buddy Council. All five buddies are here to cheer you on as you learn, practice and grow!</p>
+      </div>
+      <div class="council-row reveal" role="list">
+        <div class="buddy" role="listitem" style="--c:#E23B3B">
+          <div class="buddy-stage"><div class="buddy-fig float"><img src="/assets/buddy-red.png" alt="Ball Buddy in a red jersey" loading="lazy" decoding="async" data-buddy="#E23B3B"></div></div>
+          <span class="buddy-name">[NAME]</span>
+        </div>
+        <div class="buddy" role="listitem" style="--c:#EC4C9A">
+          <div class="buddy-stage"><div class="buddy-fig float"><img src="/assets/buddy-pink.png" alt="Ball Buddy in a pink jersey" loading="lazy" decoding="async" data-buddy="#EC4C9A"></div></div>
+          <span class="buddy-name">[NAME]</span>
+        </div>
+        <div class="buddy buddy--leo" role="listitem" style="--c:#1F4FD8">
+          <div class="buddy-stage"><div class="buddy-fig float"><img src="/assets/leo.png" alt="Leo, the leader of the Ball Buddy Council, in a blue jersey" loading="lazy" decoding="async" data-buddy="#1F4FD8"></div></div>
+          <span class="buddy-name">Leo</span>
+        </div>
+        <div class="buddy" role="listitem" style="--c:#9FB3BE">
+          <div class="buddy-stage"><div class="buddy-fig float"><img src="/assets/buddy-white.png" alt="Ball Buddy in a white jersey" loading="lazy" decoding="async" data-buddy="#FFFFFF"></div></div>
+          <span class="buddy-name">[NAME]</span>
+        </div>
+        <div class="buddy" role="listitem" style="--c:#F5C518">
+          <div class="buddy-stage"><div class="buddy-fig float"><img src="/assets/buddy-yellow.png" alt="Ball Buddy in a yellow jersey" loading="lazy" decoding="async" data-buddy="#F5C518"></div></div>
+          <span class="buddy-name">[NAME]</span>
+        </div>
+      </div>
+      <p class="swipe-hint" aria-hidden="true"><svg class="icon"><use href="#i-swipe"/></svg> Swipe to meet everyone</p>
+    </div>
+  </section>
+
+  <!-- 4) EXPLORE -->
+  <section class="section explore" aria-labelledby="explore-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Explore</span>
+        <h2 id="explore-title">Explore Ball Buddy</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card explore-card reveal" style="--c:#1F4FD8">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-app"/></svg></div>
+          <h3>The Ball Buddy App</h3>
+          <p>Explore animated basketball lessons and skill breakdowns designed to make learning easy to follow.</p>
+          <a class="btn" href="/app/">Discover the App</a>
+        </article>
+        <article class="card explore-card reveal" style="--c:#F07C1E;--d:.1s">
+          <div class="icon-chip icon-chip--dark"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg></div>
+          <h3>Training Plans</h3>
+          <p>Give your practice a purpose with structured plans that help players work on their game, one step at a time.</p>
+          <a class="btn" href="#training">Explore Training Plans</a>
+        </article>
+        <article class="card explore-card reveal" style="--c:#EC4C9A;--d:.2s">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h3>Animation Services</h3>
+          <p>Bring your ideas to life with custom animated videos for coaches, brands, educators, and creators.</p>
+          <a class="btn" href="#animation">Explore Animation Services</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) ABOUT -->
+  <section class="section section--cream" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-head reveal">
+        <div class="face-frame float"><img src="/assets/leo-face.png" alt="Leo, smiling" loading="lazy" decoding="async" data-buddy="#1F4FD8"></div>
+        <div>
+          <span class="label">About Us</span>
+          <h2 id="about-title">Basketball Comes to Life Here.</h2>
+          <p>At Ball Buddy, we make learning basketball fun through animation. We combine engaging characters, clear demonstrations, and easy-to-follow instruction to help young players understand the game, build confidence, and get excited about practicing.</p>
+          <p>We believe learning should be something kids look forward to. From discovering their first basketball move to developing their skills, we're here to make every step enjoyable and meaningful.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <article class="card value-card reveal" style="--c:#2A7F86">
+          <h3><span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>Our Mission</h3>
+          <p>To help young athletes grow on and off the court by making basketball education fun, accessible, and easy to understand. Through animation and training, we encourage effort, creativity, teamwork, and a love for the game.</p>
+        </article>
+        <article class="card value-card reveal" style="--c:#F07C1E;--d:.1s">
+          <h3><span class="icon-chip icon-chip--dark"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>Our Approach</h3>
+          <p>We turn basketball concepts into clear, engaging visual lessons, then encourage players to take those lessons onto the court. Whether someone learns through our app, follows a training guide, or works with us directly, our focus stays the same: making progress feel achievable and practice feel rewarding.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) WHAT WE OFFER -->
+  <section class="section" aria-labelledby="offer-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">What we offer</span>
+        <h2 id="offer-title">What We Offer</h2>
+      </div>
+      <div class="grid-3">
+        <article class="tile reveal" style="--c:#1F4FD8">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-app"/></svg></div>
+          <h3>The Ball Buddy App</h3>
+          <p>Animated basketball lessons and skill breakdowns that help players learn visually and put what they learn into practice.</p>
+        </article>
+        <article class="tile reveal" style="--c:#E23B3B;--d:.08s">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+          <h3>Premade Training Guides</h3>
+          <p>Ready-to-follow guides that give personal practice structure and purpose.</p>
+        </article>
+        <article class="tile reveal" style="--c:#EC4C9A;--d:.16s">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-coach"/></svg></div>
+          <h3>1-on-1 Training</h3>
+          <p>Personalized coaching to help players develop their skills with individual attention and feedback.</p>
+        </article>
+        <article class="tile reveal" style="--c:#F5C518">
+          <div class="icon-chip icon-chip--dark"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg></div>
+          <h3>Custom Training Plans</h3>
+          <p>Training designed around a player's goals, experience, and areas for improvement.</p>
+        </article>
+        <article class="tile reveal" style="--c:#2A7F86;--d:.08s">
+          <div class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg></div>
+          <h3>Custom Animation Services</h3>
+          <p>Animated content that brings basketball drills, educational ideas, and brand stories to life for coaches, educators, businesses, and creators.</p>
+        </article>
+        <article class="tile reveal" style="--c:#F07C1E;--d:.16s">
+          <div class="icon-chip icon-chip--dark"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div>
+          <h3>Collaborations</h3>
+          <p>Opportunities to work with coaches, schools, brands, and creators on projects that educate, inspire, and connect with our community.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) TRAINING & PRICING -->
+  <section class="section section--cream" id="training" aria-labelledby="training-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Training &amp; Pricing</span>
+        <h2 id="training-title">Pick Your Plan</h2>
+      </div>
+
+      <div class="price-group reveal" style="--c:#E23B3B">
+        <h3>Premade Training Guides</h3>
+        <div class="price-grid price-grid--2">
+          <article class="card price-card">
+            <h4>Single Skill Guide</h4>
+            <p>4-week PDF focused on one basketball skill.</p>
+            <div class="price">$19</div>
+            <button class="btn btn--block" type="button" data-pay-item="single-guide">Get the Guide</button>
+          </article>
+          <article class="card price-card is-featured">
+            <span class="badge">Most Popular</span>
+            <h4>Complete Skills Bundle</h4>
+            <p>Four skill guides, practice schedules &amp; progress trackers.</p>
+            <ul class="feature-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>100+ drills &amp; exercises</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>4 training sections</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>12-week programs</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Trackers &amp; certificate</li>
+            </ul>
+            <div class="price">$49</div>
+            <button class="btn btn--block" type="button" data-pay-item="skills-bundle">Get the Bundle</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="price-group reveal" style="--c:#1F4FD8">
+        <h3>1-on-1 Training</h3>
+        <div class="price-grid">
+          <article class="card price-card">
+            <h4>Single Session</h4>
+            <p>60 minutes of individual coaching.</p>
+            <div class="price">$75</div>
+            <button class="btn btn--block" type="button" data-pay-item="session-1">Book Now</button>
+          </article>
+          <article class="card price-card">
+            <h4>4-Session Package</h4>
+            <p>Four 60-minute sessions.</p>
+            <div class="price">$280</div>
+            <button class="btn btn--block" type="button" data-pay-item="session-4">Book Now</button>
+          </article>
+          <article class="card price-card is-featured">
+            <span class="badge badge--gold">Best Value</span>
+            <h4>8-Session Package</h4>
+            <p>Eight 60-minute sessions.</p>
+            <div class="price">$520</div>
+            <button class="btn btn--block" type="button" data-pay-item="session-8">Book Now</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="price-group reveal" style="--c:#F5C518">
+        <h3>Custom Training Plans</h3>
+        <div class="price-grid price-grid--2">
+          <article class="card price-card">
+            <h4>4-Week Plan</h4>
+            <p>Player questionnaire, personalized schedule, drills &amp; one revision.</p>
+            <div class="price">$99</div>
+            <button class="btn btn--block" type="button" data-pay-item="plan-4">Get Started</button>
+          </article>
+          <article class="card price-card">
+            <h4>8-Week Plan</h4>
+            <p>Personalized program, midpoint check-in &amp; plan adjustment.</p>
+            <div class="price">$179</div>
+            <button class="btn btn--block" type="button" data-pay-item="plan-8">Get Started</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="note-box reveal">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <p>Custom plans are written programs. Live sessions and custom animations are priced separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8) ANIMATION SERVICES -->
+  <section class="section" id="animation" aria-labelledby="animation-title">
+    <div class="container anim-wrap">
+      <div class="reveal">
+        <span class="label">Animation Services</span>
+        <h2 id="animation-title">Bring Your Ideas to Life</h2>
+        <p>Bring your ideas to life with custom animated videos for coaches, brands, educators, and creators.</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">Collaborate With Us</a>
+          <a class="btn btn--ghost" href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <!-- Swap these for other clips by changing data-src (e.g. /assets/clip-2.mp4) -->
+      <div class="clips reveal" style="--d:.1s">
+        <div class="clip"><video muted loop playsinline autoplay preload="none" poster="/assets/hero-poster.jpg" data-lazy="loop" data-src="/assets/hero-scroll.mp4" aria-label="Ball Buddy animation clip"></video></div>
+        <div class="clip"><video muted loop playsinline autoplay preload="none" poster="/assets/hero-poster.jpg" data-lazy="loop" data-src="/assets/hero-scroll.mp4" data-start="1.2" aria-label="Ball Buddy animation clip"></video></div>
+        <div class="clip"><video muted loop playsinline autoplay preload="none" poster="/assets/hero-poster.jpg" data-lazy="loop" data-src="/assets/hero-scroll.mp4" data-start="2.4" aria-label="Ball Buddy animation clip"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8b) PAY BALL BUDDY -->
+  <section class="section section--cream" id="pay" aria-labelledby="pay-title-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Payments</span>
+        <h2 id="pay-title-section">Pay Ball Buddy</h2>
+        <p>Purchasing an animation video, a custom project, or something else? Pay securely below using your quoted amount.</p>
+      </div>
+      <!-- Links are filled in from PAYMENT SETTINGS in /js/main.js -->
+      <div class="pay-buttons reveal">
+        <a class="pay-big" href="mailto:ballbuddyllc@gmail.com" data-pay-direct="stripe" style="--c:#1F4FD8">
+          <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>Card / Apple Pay
+        </a>
+        <a class="pay-big" href="mailto:ballbuddyllc@gmail.com" data-pay-direct="paypal" style="--c:#2A7F86">
+          <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>PayPal
+        </a>
+        <button class="pay-big" type="button" data-pay-zelle style="--c:#6D1ED4">
+          <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-zelle"/></svg></span>Zelle
+        </button>
+      </div>
+      <p class="after-note">After you pay, email your receipt to <a href="mailto:ballbuddyllc@gmail.com">ballbuddyllc@gmail.com</a> or text <a href="sms:+15716840412">+1 571 684 0412</a> and we'll get you started within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- 9) FEATURED VIDEO -->
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="label">Watch</span>
+        <h2 id="featured-title">See Ball Buddy in Action</h2>
+      </div>
+      <!-- Featured video: change data-src to /assets/featured.mp4 once that file is added -->
+      <div class="feature-frame reveal">
+        <video playsinline preload="none" poster="/assets/hero-poster.jpg" data-src="/assets/hero-scroll.mp4" aria-label="Ball Buddy featured video"></video>
+        <button class="play-big" type="button" aria-label="Play video"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10) COMMUNITY -->
+  <section class="section community" aria-labelledby="community-title">
+    <svg class="deco deco--a" aria-hidden="true"><use href="#i-star"/></svg>
+    <svg class="deco deco--b" aria-hidden="true"><use href="#i-star"/></svg>
+    <div class="container reveal">
+      <h2 id="community-title">Join the Ball Buddy Community</h2>
+      <p>Follow along for basketball tips, skill breakdowns, fun learning moments, and motivation.</p>
+      <div class="btn-row btn-row--center">
+        <a class="btn btn--white" href="https://www.youtube.com/@ballbuddytv" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" style="color:#E23B3B"><use href="#i-youtube"/></svg>Watch on YouTube</a>
+        <a class="btn" href="https://www.instagram.com/ballbuddytv/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Follow on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11) CONTACT -->
+  <section class="section section--cream contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-inner reveal">
+      <span class="label">Get in touch</span>
+      <h2 id="contact-title">Let's Grow Together.</h2>
+      <p>Whether you're a player ready to learn, a parent supporting your child, a coach looking for creative teaching tools, or a brand with an idea to share—there's a place for you at Ball Buddy.</p>
+      <h3>Let's Build Something Great Together.</h3>
+      <p>Interested in working with Ball Buddy? Explore collaborations or get in touch with your idea.</p>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href="#training">Explore Training</a>
+        <a class="btn btn--navy" href="mailto:ballbuddyllc@gmail.com?subject=Collaboration">Collaborate With Us</a>
+        <a class="btn btn--ghost" href="mailto:ballbuddyllc@gmail.com">Contact Us</a>
+      </div>
+    </div>
+    <div class="peekers" aria-hidden="true">
+      <div class="peeker"><img src="/assets/buddy-red.png" alt="" loading="lazy" decoding="async" data-buddy="#E23B3B"></div>
+      <div class="peeker"><img src="/assets/buddy-pink.png" alt="" loading="lazy" decoding="async" data-buddy="#EC4C9A"></div>
+      <div class="peeker"><img src="/assets/leo.png" alt="" loading="lazy" decoding="async" data-buddy="#1F4FD8"></div>
+      <div class="peeker"><img src="/assets/buddy-white.png" alt="" loading="lazy" decoding="async" data-buddy="#FFFFFF"></div>
+      <div class="peeker"><img src="/assets/buddy-yellow.png" alt="" loading="lazy" decoding="async" data-buddy="#F5C518"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 12) FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" aria-label="Ball Buddy home"><svg class="ball" aria-hidden="true"><use href="#i-ball"/></svg><span>Ball <span class="buddy">Buddy</span></span></a>
+        <p class="tagline">Learn. Practice. Play.</p>
+        <p>Ball Buddy LLC</p>
+      </div>
+      <ul class="footer-contact">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Email: <a href="mailto:ballbuddyllc@gmail.com">ballbuddyllc@gmail.com</a></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Phone: <a href="tel:+15716840412">+1 571 684 0412</a></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>WhatsApp: <a href="https://wa.me/15716840412" target="_blank" rel="noopener">Message us</a></span></li>
+      </ul>
+      <div class="socials">
+        <a href="https://www.youtube.com/@ballbuddytv" target="_blank" rel="noopener" aria-label="Ball Buddy on YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+        <a href="https://www.instagram.com/ballbuddytv/" target="_blank" rel="noopener" aria-label="Ball Buddy on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Ball Buddy LLC</p>
+  </div>
+</footer>
+
+<!-- PAYMENT POPUP (links come from PAYMENT SETTINGS in /js/main.js) -->
+<dialog class="pay-dialog" id="pay-dialog" aria-labelledby="pay-title">
+  <div class="pay-sheet">
+    <button class="pay-close" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="pay-title">How would you like to pay?</h2>
+    <div class="pay-item"><span class="pay-item-name">Item</span><span class="pay-item-price"></span></div>
+    <div class="pay-options">
+      <a class="pay-opt" data-pay="stripe" href="mailto:ballbuddyllc@gmail.com" style="--c:#1F4FD8">
+        <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
+        <span><strong>Pay with Card / Apple Pay</strong><small>Secure checkout with Stripe</small></span>
+        <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </a>
+      <a class="pay-opt" data-pay="paypal" href="mailto:ballbuddyllc@gmail.com" style="--c:#2A7F86">
+        <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
+        <span><strong>Pay with PayPal</strong><small>Pay with your PayPal balance or card</small></span>
+        <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </a>
+      <button class="pay-opt" type="button" data-pay="zelle" aria-expanded="false" aria-controls="zelle-panel" style="--c:#6D1ED4">
+        <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-zelle"/></svg></span>
+        <span><strong>Pay with Zelle</strong><small>Send from your bank app</small></span>
+        <svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="zelle-panel" id="zelle-panel" hidden>
+        <p class="zelle-text"></p>
+        <div class="copy-row">
+          <code class="zelle-id"></code>
+          <button class="btn btn--sm btn--navy copy-btn" type="button">Copy</button>
+        </div>
+      </div>
+    </div>
+    <p class="pay-note">After you pay, email your receipt to <a href="mailto:ballbuddyllc@gmail.com">ballbuddyllc@gmail.com</a> or text <a href="sms:+15716840412">+1 571 684 0412</a> and we'll get you started within 24 hours.</p>
+    <a class="pay-q" href="mailto:ballbuddyllc@gmail.com?subject=Question">Questions? Contact us</a>
+  </div>
+</dialog>
 </body>
 </html>
