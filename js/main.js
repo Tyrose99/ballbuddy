@@ -181,7 +181,17 @@ function initHero() {
   const N = parseInt(hero.dataset.frames, 10) || 88;
   const CTA_AT = Math.floor((N - 1) * 0.75);
   const frames = new Array(N);
-  let current = 0, target = 0, rafId = 0, isStatic = false, failed = 0, lastDrawn = -1;
+  let current = 0, target = 0, rafId = 0, isStatic = false, failed = 0, lastDrawn = -1, lastFocus = -1;
+
+  /* FOLLOW THE SHOT: the crop sits 55% from the top during the drive, then glides up
+     to the hoop while Leo shoots (frames 60 to 76) so wide screens see the ball go in.
+     (On phones the whole frame height already fits, so this has no visible effect there.) */
+  const FOCUS_DRIVE = 0.55, FOCUS_HOOP = 0.14, PAN_FROM = 60, PAN_TO = 76;
+  function focusAt(f) {
+    const t = Math.min(1, Math.max(0, (f - PAN_FROM) / (PAN_TO - PAN_FROM)));
+    const e = t * t * (3 - 2 * t);               /* smoothstep: eases in and out */
+    return FOCUS_DRIVE + (FOCUS_HOOP - FOCUS_DRIVE) * e;
+  }
 
   function goStatic() {
     if (isStatic) return;
@@ -209,20 +219,22 @@ function initHero() {
     draw(Math.round(current), true);
   }
 
-  /* draw a frame "cover" style (no empty bars), cropped around 55% from the top
-     so the players stay in view; falls back to the nearest loaded frame */
+  /* draw a frame "cover" style (no empty bars), cropped at the current focus
+     (see FOLLOW THE SHOT); falls back to the nearest loaded frame */
   function draw(i, force) {
+    const focus = focusAt(current);
     let img = frames[i];
     if (!img) {
       for (let d = 1; d < N && !img; d++) img = frames[i - d] || frames[i + d];
       if (!img) return;
     }
-    if (!force && img === frames[lastDrawn]) return;
+    if (!force && img === frames[lastDrawn] && Math.abs(focus - lastFocus) < 0.0005) return;
     lastDrawn = frames.indexOf(img);
+    lastFocus = focus;
     const cw = canvas.width, ch = canvas.height;
     const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
     const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    ctx.drawImage(img, (cw - w) * 0.5, (ch - h) * 0.55, w, h);
+    ctx.drawImage(img, (cw - w) * 0.5, (ch - h) * focus, w, h);
   }
 
   function progressFrame() {
