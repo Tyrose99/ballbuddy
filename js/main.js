@@ -352,6 +352,22 @@ function initPayments() {
   });
 }
 
+/* ---------- Council: bounce once when a buddy is tapped (touch) ---------- */
+function initCouncilTap() {
+  if (REDUCED) return;
+  let lastPointer = "mouse";
+  document.querySelectorAll(".council .buddy").forEach((b) => {
+    b.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; });
+    b.addEventListener("click", () => {
+      if (lastPointer === "mouse") return;            /* mouse users get the hover bounce */
+      b.classList.remove("is-bouncing");
+      void b.offsetWidth;                              /* restart the animation on repeat taps */
+      b.classList.add("is-bouncing");
+    });
+    b.addEventListener("animationend", (e) => { if (e.animationName === "buddy-bounce") b.classList.remove("is-bouncing"); });
+  });
+}
+
 /* ---------- Boot ---------- */
 initNav();
 initImageFallbacks();
@@ -360,3 +376,4 @@ initReveal();
 initLazyVideos();
 initFeatured();
 initPayments();
+initCouncilTap();

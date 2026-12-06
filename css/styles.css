@@ -257,10 +257,34 @@ p { margin: 0 0 1em; }
 .buddy-fig img, .buddy-fig .ph-buddy { height: 96%; width: auto; max-width: 100%; object-fit: contain; }
 .buddy--leo { flex-basis: 230px; }
 .buddy--leo .buddy-stage { height: 310px; }
-.buddy-name {
-  display: inline-block; margin-top: 14px; padding: 6px 18px; border-radius: 999px;
-  font: 800 1.2rem/1.2 var(--font-head); background: #fff; box-shadow: var(--shadow);
-  border-bottom: 4px solid var(--c);
+.buddy-name { display: block; margin-top: 14px; font: 800 1.45rem/1.1 var(--font-head); color: var(--navy); }
+.buddy--leo .buddy-name { font-size: 1.7rem; }
+/* role label: jersey color, darkened just enough to read on cream (--t set per buddy) */
+.buddy-role { display: block; margin-top: 4px; font: 800 .92rem/1.3 var(--font-body); color: var(--t, var(--navy)); }
+
+/* Hover / tap bounce: the image lifts with a springy overshoot while .buddy-fig keeps its idle float */
+.buddy { -webkit-tap-highlight-color: transparent; }
+.buddy-fig img, .buddy-fig .ph-buddy { transform-origin: 50% 100%; transition: transform .45s ease; }
+.buddy-stage::before { transition: opacity .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .buddy:hover .buddy-fig img, .buddy:hover .buddy-fig .ph-buddy {
+    transform: translateY(-14px) scale(1.05);
+    transition: transform .55s cubic-bezier(.3, 1.9, .5, 1);
+  }
+}
+.buddy:hover .buddy-stage::before, .buddy.is-bouncing .buddy-stage::before {
+  opacity: .38; box-shadow: 0 0 34px 6px color-mix(in srgb, var(--c) 55%, transparent);
+}
+@keyframes buddy-bounce {
+  0%   { transform: none; }
+  30%  { transform: translateY(-18px) scale(1.06); }
+  50%  { transform: translateY(-11px) scale(1.04); }
+  65%  { transform: translateY(-14px) scale(1.05); }
+  100% { transform: none; }
+}
+.buddy.is-bouncing .buddy-fig img, .buddy.is-bouncing .buddy-fig .ph-buddy { animation: buddy-bounce .8s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .buddy:hover .buddy-fig img, .buddy:hover .buddy-fig .ph-buddy { transform: none; }
 }
 .buddy:nth-child(1) .buddy-fig { animation-delay: -.6s; }
 .buddy:nth-child(2) .buddy-fig { animation-delay: -1.4s; }
