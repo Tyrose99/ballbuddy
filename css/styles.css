@@ -399,8 +399,15 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) {
   .anim-wrap { grid-template-columns: 1fr; text-align: center; }
   .anim-wrap .btn-row { justify-content: center; }
-  .clips { gap: 10px; }
-  .clip { border-width: 4px; border-radius: 20px; }
+  /* swipeable row of phone screens */
+  .clips {
+    justify-content: flex-start; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: -16px -24px -56px; padding: 38px 24px 66px;   /* room for the phones' shadows */
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .clips::-webkit-scrollbar { display: none; }
+  .clip { flex: 0 0 58%; max-width: 240px; scroll-snap-align: center; border-width: 4px; border-radius: 20px; }
   .clip:nth-child(2) { transform: translateY(-14px); }
 }
 

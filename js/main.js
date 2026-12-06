@@ -150,6 +150,19 @@ function initLazyVideos() {
     });
   }, { rootMargin: "250px 0px" });
   vids.forEach((v) => io.observe(v));
+
+  /* data-lazy="visible": load when close, but play ONLY while actually on screen
+     and pause as soon as it scrolls out of view (used by the Animation Services clips) */
+  const onScreen = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { load(v); if (!REDUCED) v.play().catch(() => {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('video[data-lazy="visible"]').forEach((v) => {
+    v.autoplay = false;                /* playback is started by the observer instead */
+    onScreen.observe(v);
+  });
 }
 
 /* ---------- Featured video: big play button, then native controls ---------- */
